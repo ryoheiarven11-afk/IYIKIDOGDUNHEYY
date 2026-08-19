@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎁 DOĞUM GÜNÜN KUTLU OLSUNNN</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:Arial,sans-serif;
+  background:linear-gradient(135deg,#ffd6ec,#f5b6ff,#cdb7ff);
+  overflow:hidden;
+  text-align:center;
+}
+.card{
+  width:min(90%,430px);
+  background:white;
+  padding:35px 25px;
+  border-radius:30px;
+  box-shadow:0 15px 50px #0002;
+}
+h1{color:#ff4fa3}
+p{color:#666;font-size:18px}
+button{
+  border:0;
+  background:#ff5bab;
+  color:white;
+  padding:15px 25px;
+  border-radius:30px;
+  font-size:18px;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 6px 15px #ff5bab55;
+}
+button:active{transform:scale(.95)}
+.hidden{display:none}
+.big{font-size:70px}
+.code{
+  background:#ffe8f4;
+  padding:18px;
+  border-radius:15px;
+  font-size:22px;
+  font-weight:bold;
+  color:#d62978;
+  word-break:break-all;
+  margin:20px 0;
+}
+.confetti{
+  position:fixed;
+  top:-20px;
+  font-size:25px;
+  animation:fall 3s linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(720deg)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div id="step1">
+    <div class="big">🎁</div>
+    <h1>HEY DOĞUM GÜNÜN KUTLU OLSNNN KEREM💜💜💜</h1>
+    <p>HEDİYE YPTM AÇ BAKALIM</p>
+    <button onclick="next(2)">🎁 ayy çok saol hiç gerek yoktu bn iyi bi insanım kabul edemem🥺🥺</button>
+  </div>
+
+  <div id="step2" class="hidden">
+    <div class="big">💜</div>
+    <h1>süper birisisn ama açmak için bas bakalımm</h1>
+    <p>aç..</p>
+    <button onclick="next(3)">tmm açayım bari </button>
+  </div>
+
+  <div id="step3" class="hidden">
+    <div class="big">🤤</div>
+    <h1>BİDA BASS</h1>
+    <p>köle</p>
+    <button onclick="next(4)"> evt efndm ne emrediyosanız o😍🥺</button>
+  </div>
+
+  <div id="step4" class="hidden">
+    <div class="big">💜</div>
+    <h1>kodukaybettim...</h1>
+    <p>JK İŞTE KODUN HEY</p>
+    <p>456HF609L4962LKE</p>
+    <button onclick="next(5)">Cok teşekkr ederm cnm bitanecik efndm😍😍😍</button>
+  </div>
+
+  <div id="step5" class="hidden">
+    <div class="big">⏳</div>
+    <h1>odeğildi btw
+    İŞTE GERÇEĞİ</h1>
+    <p id="loading">%0</p>
+  </div>
+
+  <div id="step6" class="hidden">
+    <div class="big">🎉</div>
+    <h1>SON Bİ KEZ DAHA BAS KÖLEMM💜🔥</h1>
+    <p>cddn bu sefer.</p>
+    <button onclick="showCode()">OÇ??(?#(₺!₺(</button>
+  </div>
+
+  <div id="step7" class="hidden">
+    <div class="big">🤤</div>
+    <h1>EFM??? </h1>
+    <p>NEYSE İŞTE HEDİYENN KEREMMM:33333</p>
+
+    <div class="code" id="code">
+      325NM306E1083HKY
+    </div>
+
+    <button onclick="copyCode()">📋 KODU KOPYALA</button>
+    <p id="copied"></p>
+  </div>
+
+</div>
+
+<script>
+function next(n){
+  document.querySelectorAll(".card > div").forEach(x=>x.classList.add("hidden"));
+  document.getElementById("step"+n).classList.remove("hidden");
+
+  if(n===5){
+    let i=0;
+    let timer=setInterval(()=>{
+      i+=1;
+      document.getElementById("loading").innerText="%"+i;
+
+      if(i>=100){
+        clearInterval(timer);
+        setTimeout(()=>next(6),500);
+      }
+    },25);
+  }
+}
+
+function showCode(){
+  next(7);
+  for(let i=0;i<35;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.innerText=["😍","🤤","🔥","🎉","💜"][Math.floor(Math.random()*5)];
+    c.style.left=Math.random()*100+"vw";
+    c.style.animationDelay=Math.random()+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3500);
+  }
+}
+
+function copyCode(){
+  let code=document.getElementById("code").innerText;
+  navigator.clipboard.writeText(code);
+  document.getElementById("copied").innerText="✅ Kod kopyalandı!";
+}
+</script>
+
+</body>
+</html>
